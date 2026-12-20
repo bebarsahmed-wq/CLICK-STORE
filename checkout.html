@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Store — Checkout</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="offer-bar">
+    <div class="offer-track">
+      <div class="offer-set">
+        <span data-i18n="offer.free">Free delivery on orders over EGP 1,000</span><i></i>
+        <span data-i18n="offer.cod">Cash on delivery across Egypt</span><i></i>
+        <span data-i18n="offer.new">New: 65W GaN chargers in stock</span><i></i>
+        <span data-i18n="offer.pay">Pay by card or cash at checkout</span><i></i>
+      </div>
+      <div class="offer-set" aria-hidden="true">
+        <span data-i18n="offer.free">Free delivery on orders over EGP 1,000</span><i></i>
+        <span data-i18n="offer.cod">Cash on delivery across Egypt</span><i></i>
+        <span data-i18n="offer.new">New: 65W GaN chargers in stock</span><i></i>
+        <span data-i18n="offer.pay">Pay by card or cash at checkout</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <a class="logo" href="store.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#e02c14"></rect>
+          <path d="M13 8.5 13 28.2 18.1 23.3 21.3 30.1 24.6 28.6 21.5 21.9 28.4 21.9 Z" fill="#ffffff"></path>
+        </svg>
+        CLICK <span>STORE</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="profile">
+          <button type="button" class="avatar" id="profileBtn" aria-label="Profile">
+            <span id="avatarInitial">👤</span>
+            <img id="avatarImg" alt="" hidden>
+          </button>
+          <div class="profile-panel" id="profilePanel" hidden></div>
+        </div>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">عربي</button>
+        <a class="cart-link" href="cart.html">
+          <span data-i18n="header.cart">Cart</span> <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="wrap page-space">
+
+    <div class="page-head">
+      <h1 data-i18n="checkout.title">Checkout</h1>
+      <p data-i18n="checkout.sub">Fill in your details and choose how you want to pay.</p>
+    </div>
+
+    <div class="split">
+
+      <form id="checkoutForm" novalidate>
+
+        <!-- Delivery details -->
+        <section class="panel">
+          <h2 data-i18n="checkout.deliveryDetails">Delivery details</h2>
+
+          <div class="field" id="nameField">
+            <label for="fullName" data-i18n="field.name">Full name</label>
+            <input type="text" id="fullName" placeholder="Ahmed Mohamed" data-i18n-ph="ph.name" autocomplete="name">
+            <p class="field-error" data-i18n="err.name">Please write your full name.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="field" id="phoneField">
+              <label for="phone" data-i18n="field.phone">Phone number</label>
+              <input type="tel" id="phone" placeholder="01012345678" data-i18n-ph="ph.phone" autocomplete="tel">
+              <p class="field-error" data-i18n="err.phone">Enter a phone number with 10 or more digits.</p>
+            </div>
+
+            <div class="field" id="cityField">
+              <label for="city" data-i18n="field.city">City</label>
+              <input type="text" id="city" placeholder="Cairo" data-i18n-ph="ph.city" autocomplete="address-level2">
+              <p class="field-error" data-i18n="err.city">Please write your city.</p>
+            </div>
+          </div>
+
+          <div class="field" id="addressField">
+            <label for="address" data-i18n="field.address">Delivery address</label>
+            <input type="text" id="address" placeholder="Street, building, floor, apartment" data-i18n-ph="ph.address" autocomplete="street-address">
+            <p class="field-error" data-i18n="err.address">Please write the address for delivery.</p>
+          </div>
+        </section>
+
+        <!-- Payment method -->
+        <section class="panel">
+          <h2 data-i18n="checkout.payment">Payment method</h2>
+
+          <label class="pay-option selected" id="codOption">
+            <input type="radio" name="payment" value="cod" checked>
+            <span>
+              <strong data-i18n="pay.cod">Cash on delivery</strong>
+              <small data-i18n="pay.codNote">Pay the courier when your order arrives.</small>
+            </span>
+          </label>
+
+          <label class="pay-option" id="cardOption">
+            <input type="radio" name="payment" value="card">
+            <span>
+              <strong data-i18n="pay.card">Card</strong>
+              <small data-i18n="pay.cardNote">Visa or Mastercard, paid online.</small>
+            </span>
+          </label>
+
+          <div id="cardFields">
+            <div class="field" id="cardNameField">
+              <label for="cardName" data-i18n="field.cardName">Name on card</label>
+              <input type="text" id="cardName" placeholder="AHMED MOHAMED" data-i18n-ph="ph.cardName" autocomplete="cc-name">
+              <p class="field-error" data-i18n="err.cardName">Please write the name on the card.</p>
+            </div>
+
+            <div class="field" id="cardNumberField">
+              <label for="cardNumber" data-i18n="field.cardNumber">Card number</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19" autocomplete="cc-number">
+              <p class="field-error" data-i18n="err.cardNumber">Card number must be 16 digits.</p>
+            </div>
+
+            <div class="two-col">
+              <div class="field" id="expiryField">
+                <label for="expiry" data-i18n="field.expiry">Expiry date</label>
+                <input type="text" id="expiry" placeholder="MM/YY" inputmode="numeric" maxlength="5" autocomplete="cc-exp">
+                <p class="field-error" data-i18n="err.expiry">Use MM/YY and a date that is not past.</p>
+              </div>
+
+              <div class="field" id="cvvField">
+                <label for="cvv" data-i18n="field.cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="123" inputmode="numeric" maxlength="4" autocomplete="cc-csc">
+                <p class="field-error" data-i18n="err.cvv">CVV must be 3 or 4 digits.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="notice" data-i18n="checkout.notice">This is a course project. No card is charged and no real payment is processed.</p>
+        </section>
+
+        <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn" data-i18n="checkout.place">Place order</button>
+        <p class="form-message" id="formMessage"></p>
+
+      </form>
+
+      <aside class="panel summary">
+        <h2 data-i18n="checkout.yourOrder">Your order</h2>
+        <div class="mini-list" id="miniList"></div>
+        <div class="summary-row"><span data-i18n="cart.subtotal">Subtotal</span><span id="sumSubtotal">0 EGP</span></div>
+        <div class="summary-row"><span data-i18n="cart.delivery">Delivery</span><span id="sumDelivery">0 EGP</span></div>
+        <div class="summary-total"><span data-i18n="cart.total">Total</span><span id="sumTotal">0 EGP</span></div>
+        <a class="btn btn-ghost btn-block" href="cart.html" style="margin-top:16px" data-i18n="checkout.back">Back to cart</a>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="logo">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#e02c14"></rect>
+          <path d="M13 8.5 13 28.2 18.1 23.3 21.3 30.1 24.6 28.6 21.5 21.9 28.4 21.9 Z" fill="#ffffff"></path>
+        </svg>
+        CLICK <span>STORE</span>
+      </span>
+      <span data-i18n="footer.text">Click Store — everything your phone needs. Course project, no real payments.</span>
+    </div>
+  </footer>
+
+  <script src="js/lang.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

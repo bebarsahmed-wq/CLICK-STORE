@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Store — Phone accessories</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Moving offers bar (the old top bar, now animated) -->
+  <div class="offer-bar">
+    <div class="offer-track">
+      <div class="offer-set">
+        <span data-i18n="offer.free">Free delivery on orders over EGP 1,000</span><i></i>
+        <span data-i18n="offer.cod">Cash on delivery across Egypt</span><i></i>
+        <span data-i18n="offer.new">New: 65W GaN chargers in stock</span><i></i>
+        <span data-i18n="offer.pay">Pay by card or cash at checkout</span><i></i>
+      </div>
+      <div class="offer-set" aria-hidden="true">
+        <span data-i18n="offer.free">Free delivery on orders over EGP 1,000</span><i></i>
+        <span data-i18n="offer.cod">Cash on delivery across Egypt</span><i></i>
+        <span data-i18n="offer.new">New: 65W GaN chargers in stock</span><i></i>
+        <span data-i18n="offer.pay">Pay by card or cash at checkout</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <a class="logo" href="store.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#e02c14"></rect>
+          <path d="M13 8.5 13 28.2 18.1 23.3 21.3 30.1 24.6 28.6 21.5 21.9 28.4 21.9 Z" fill="#ffffff"></path>
+        </svg>
+        CLICK <span>STORE</span>
+      </a>
+
+      <div class="search">
+        <input type="search" id="searchInput" placeholder="Search products, e.g. charger" data-i18n-ph="header.search" data-i18n-label="header.search" aria-label="Search products">
+        <button type="button" class="search-clear" id="searchClear" data-i18n-label="header.clear" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="header-actions">
+        <div class="profile">
+          <button type="button" class="avatar" id="profileBtn" aria-label="Profile">
+            <span id="avatarInitial">👤</span>
+            <img id="avatarImg" alt="" hidden>
+          </button>
+          <div class="profile-panel" id="profilePanel" hidden></div>
+        </div>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">عربي</button>
+        <a class="cart-link" href="cart.html">
+          <span data-i18n="header.cart">Cart</span> <span class="cart-badge" id="cartCount">0</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="wrap cats" id="categories">
+      <button type="button" class="chip active" data-cat="all" data-i18n="nav.all">All products</button>
+      <button type="button" class="chip" data-cat="cases" data-i18n="nav.cases">Cases</button>
+      <button type="button" class="chip" data-cat="audio" data-i18n="nav.audio">Audio</button>
+      <button type="button" class="chip" data-cat="power" data-i18n="nav.power">Power</button>
+      <button type="button" class="chip" data-cat="stands" data-i18n="nav.stands">Stands</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <h1 id="listTitle">All products</h1>
+      <p id="listCount">8 products</p>
+    </div>
+
+    <div class="products" id="products"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="logo">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#e02c14"></rect>
+          <path d="M13 8.5 13 28.2 18.1 23.3 21.3 30.1 24.6 28.6 21.5 21.9 28.4 21.9 Z" fill="#ffffff"></path>
+        </svg>
+        CLICK <span>STORE</span>
+      </span>
+      <span data-i18n="footer.text">Click Store — everything your phone needs. Course project, no real payments.</span>
+    </div>
+  </footer>
+
+  <script src="js/lang.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>
