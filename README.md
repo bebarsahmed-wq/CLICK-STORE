@@ -26,7 +26,8 @@ Everything runs from the folder, offline.
 - **Search** filters the products as you type and works together with the category buttons.
 - **Cart** is saved in the browser, so it survives moving between pages.
 - **Checkout** validates the fields, including an Egyptian mobile number check, and accepts cash on delivery or a card.
-- **Profile**: name, email and a photo, kept in the browser.
+- **Sign up** with full name, age, gender, Egyptian mobile number, email and a password typed twice. Every field is checked, the email must not already be used, and the account is saved in the browser.
+- **Profile**: name, email, age, gender, phone and a photo, kept in the browser.
 - **Animations** in plain CSS: a moving offers bar, sections fading in, cards lifting on hover, a cart badge that pops.
 - **Popout messages** (toasts) for adding to the cart, changing a quantity, removing an item, logging in and out, saving the profile, adding or removing a photo, and placing an order. They stack, dismiss themselves, and follow the chosen language.
 
@@ -38,6 +39,8 @@ README.md         this file
 README.txt        the same instructions as a plain text file inside the folder
 css/styles.css
 js/lang.js         all the words in both languages
+js/storage.js      the saved accounts and the profile
+js/validate.js     the shared checks: email, Egyptian mobile, age
 js/cart.js         the shared cart
 js/store.js        products, search, categories
 js/cart-page.js    the cart page
@@ -51,4 +54,6 @@ images/            product photos and the logo
 
 ## Note
 
-This is a course project. No real payment is processed and no card is charged. The card fields only check the format, and the last four digits are shown on the confirmation page, never the whole number.
+This is a course project. No real payment is processed and no card is charged.
+Accounts are demo accounts: they live in this browser only and are never sent anywhere.
+Passwords are checked in the form but are not stored. The card fields only check the format, and the last four digits are shown on the confirmation page, never the whole number.

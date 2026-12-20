@@ -29,6 +29,42 @@
 
       <form id="authForm" novalidate>
 
+        <!-- Extra fields, shown only when signing up -->
+        <div id="signupFields" hidden>
+
+          <div class="field" id="nameField">
+            <label for="fullName" data-i18n="auth.name">Full name</label>
+            <input type="text" id="fullName" placeholder="Ahmed Mohamed" data-i18n-ph="ph.name" autocomplete="name">
+            <p class="field-error" data-i18n="auth.errName">Please write your full name.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="field" id="ageField">
+              <label for="age" data-i18n="auth.age">Age</label>
+              <input type="number" id="age" placeholder="21" data-i18n-ph="ph.age" min="13" max="100" inputmode="numeric">
+              <p class="field-error" data-i18n="auth.errAge">Age must be a number between 13 and 100.</p>
+            </div>
+
+            <div class="field" id="genderField">
+              <label for="gender" data-i18n="auth.gender">Gender</label>
+              <select id="gender">
+                <option value="" data-i18n="auth.choose">Choose</option>
+                <option value="male" data-i18n="auth.male">Male</option>
+                <option value="female" data-i18n="auth.female">Female</option>
+                <option value="other" data-i18n="auth.other">Prefer not to say</option>
+              </select>
+              <p class="field-error" data-i18n="auth.errGender">Please choose a gender.</p>
+            </div>
+          </div>
+
+          <div class="field" id="phoneField">
+            <label for="phone" data-i18n="auth.phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="01012345678" data-i18n-ph="ph.phone" autocomplete="tel">
+            <p class="field-error" data-i18n="err.phone">Enter a valid Egyptian mobile number.</p>
+          </div>
+
+        </div>
+
         <div class="field" id="emailField">
           <label for="email" data-i18n="auth.email">Email</label>
           <input type="email" id="email" placeholder="name@example.com" autocomplete="email">
@@ -39,6 +75,12 @@
           <label for="password" data-i18n="auth.password">Password</label>
           <input type="password" id="password" placeholder="Your password" autocomplete="current-password">
           <p class="field-error" data-i18n="auth.errPassword">Password must be at least 4 characters.</p>
+        </div>
+
+        <div class="field" id="confirmField" hidden>
+          <label for="confirm" data-i18n="auth.confirm">Confirm password</label>
+          <input type="password" id="confirm" placeholder="Your password" autocomplete="new-password">
+          <p class="field-error" data-i18n="auth.errConfirm">The two passwords do not match.</p>
         </div>
 
         <button type="submit" class="btn btn-primary btn-block" id="authBtn">Log in</button>
@@ -74,6 +116,8 @@
 
   <script src="js/lang.js"></script>
   <script src="js/toast.js"></script>
+  <script src="js/validate.js"></script>
+  <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
 </body>
 </html>
