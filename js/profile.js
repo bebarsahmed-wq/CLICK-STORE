@@ -1,33 +1,21 @@
-// The profile: a name, an email and a small photo, kept in the browser.
-const PROFILE_KEY = "clickStoreProfile";
+// The profile: a name, an email, a photo and the account details.
 
 // A drawn person, used before there is a name or a photo.
 const PERSON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-7.4 7.5-7.4s7.5 3.3 7.5 7.4"/></svg>';
 const MAX_PHOTO_BYTES = 500 * 1024;
 
-function readProfile() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(PROFILE_KEY));
-    return saved || { name: "", email: "", photo: "" };
-  } catch (error) {
-    return { name: "", email: "", photo: "" };
-  }
-}
-
-function saveProfile(profile) {
-  try {
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-    return true;
-  } catch (error) {
-    console.log("The profile could not be saved.");
-    return false;
-  }
-}
-
 // The letter shown in the circle before a photo is added.
 function profileInitial(name) {
   const clean = name.trim();
   return clean ? clean.charAt(0).toUpperCase() : "";
+}
+
+// The gender as words, in the language that is on now.
+function genderLabel(value) {
+  if (value === "male") return t("auth.male");
+  if (value === "female") return t("auth.female");
+  if (value === "other") return t("auth.other");
+  return t("profile.none");
 }
 
 // Draw the small round picture in the header.
@@ -55,6 +43,7 @@ function drawPanel() {
   if (!panel) return;
 
   const profile = readProfile();
+  const account = findAccount(profile.email);
   const editing = panel.dataset.mode === "edit";
 
   if (!editing) {
@@ -68,6 +57,11 @@ function drawPanel() {
           <small>${profile.email || t("profile.noEmail")}</small>
         </div>
       </div>
+      <dl class="profile-details">
+        <div><dt>${t("profile.age")}</dt><dd>${account && account.age ? account.age : t("profile.none")}</dd></div>
+        <div><dt>${t("profile.gender")}</dt><dd>${genderLabel(account && account.gender)}</dd></div>
+        <div><dt>${t("profile.phone")}</dt><dd>${account && account.phone ? account.phone : t("profile.none")}</dd></div>
+      </dl>
       <div class="profile-actions">
         <button type="button" class="btn btn-ghost" data-action="edit">${t("profile.edit")}</button>
         <button type="button" class="btn btn-ghost" data-action="logout">${t("profile.logout")}</button>
@@ -83,6 +77,25 @@ function drawPanel() {
     <div class="field">
       <label for="profileEmail">${t("profile.email")}</label>
       <input type="email" id="profileEmail" value="${profile.email.replace(/"/g, "&quot;")}">
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label for="profileAge">${t("profile.age")}</label>
+        <input type="number" id="profileAge" min="13" max="100" value="${profile.age}">
+      </div>
+      <div class="field">
+        <label for="profileGender">${t("profile.gender")}</label>
+        <select id="profileGender">
+          <option value=""${profile.gender === "" ? " selected" : ""}>${t("auth.choose")}</option>
+          <option value="male"${profile.gender === "male" ? " selected" : ""}>${t("auth.male")}</option>
+          <option value="female"${profile.gender === "female" ? " selected" : ""}>${t("auth.female")}</option>
+          <option value="other"${profile.gender === "other" ? " selected" : ""}>${t("auth.other")}</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="profilePhone">${t("profile.phone")}</label>
+      <input type="tel" id="profilePhone" value="${profile.phone}">
     </div>
     <div class="field">
       <label>${t("profile.photo")}</label>
@@ -211,10 +224,50 @@ document.addEventListener("click", event => {
       return;
     }
 
+    const age = document.getElementById("profileAge").value.trim();
+    const gender = document.getElementById("profileGender").value;
+    const phone = document.getElementById("profilePhone").value.trim();
+
+    if (age !== "" && !validAge(age)) {
+      showProfileMessage(t("auth.errAge"));
+      return;
+    }
+
+    if (phone !== "" && !isEgyptianMobile(phone)) {
+      showProfileMessage(t("err.phone"));
+      return;
+    }
+
     const profile = readProfile();
+    const account = findAccount(profile.email);
+
     profile.name = name;
     profile.email = email;
+    profile.age = age === "" ? "" : Number(age);
+    profile.gender = gender;
+    profile.phone = phone;
     if (preview.dataset.photo !== undefined) profile.photo = preview.dataset.photo;
+
+    // Keep the saved account in step with the profile.
+    const accounts = readAccounts();
+    if (account) {
+      account.name = name;
+      account.email = email;
+      account.age = profile.age;
+      account.gender = gender;
+      account.phone = phone;
+      saveAccounts(accounts);
+    } else if (email !== "") {
+      accounts.push({
+        name: name,
+        email: email,
+        age: profile.age,
+        gender: gender,
+        phone: phone,
+        createdAt: new Date().toISOString()
+      });
+      saveAccounts(accounts);
+    }
 
     if (saveProfile(profile)) {
       panel.dataset.mode = "view";

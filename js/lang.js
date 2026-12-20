@@ -138,7 +138,27 @@ const texts = {
     "toast.profileSaved": "Profile saved",
     "toast.photoAdded": "Photo added",
     "toast.photoRemoved": "Photo removed",
-    "toast.orderPlaced": "Order {number} placed. Thank you!"
+    "toast.orderPlaced": "Order {number} placed. Thank you!",
+    "toast.signup": "Account created. Welcome!",
+    "auth.name": "Full name",
+    "auth.age": "Age",
+    "auth.gender": "Gender",
+    "auth.choose": "Choose",
+    "auth.male": "Male",
+    "auth.female": "Female",
+    "auth.other": "Prefer not to say",
+    "auth.phone": "Phone number",
+    "auth.confirm": "Confirm password",
+    "auth.errName": "Please write your full name.",
+    "auth.errAge": "Age must be a number between 13 and 100.",
+    "auth.errGender": "Please choose a gender.",
+    "auth.errConfirm": "The two passwords do not match.",
+    "auth.errTaken": "An account with this email already exists.",
+    "ph.age": "e.g. 21",
+    "profile.age": "Age",
+    "profile.gender": "Gender",
+    "profile.phone": "Phone",
+    "profile.none": "Not set"
   },
 
   ar: {
@@ -278,7 +298,27 @@ const texts = {
     "toast.profileSaved": "تم حفظ البروفايل",
     "toast.photoAdded": "تمت إضافة الصورة",
     "toast.photoRemoved": "تم حذف الصورة",
-    "toast.orderPlaced": "تم تسجيل طلبك {number}. شكراً!"
+    "toast.orderPlaced": "تم تسجيل طلبك {number}. شكراً!",
+    "toast.signup": "تم إنشاء الحساب. أهلاً بيك!",
+    "auth.name": "الاسم بالكامل",
+    "auth.age": "السن",
+    "auth.gender": "النوع",
+    "auth.choose": "اختار",
+    "auth.male": "ذكر",
+    "auth.female": "أنثى",
+    "auth.other": "أفضل عدم الذكر",
+    "auth.phone": "رقم الموبايل",
+    "auth.confirm": "تأكيد الباسورد",
+    "auth.errName": "اكتب اسمك بالكامل.",
+    "auth.errAge": "السن لازم رقم بين 13 و 100.",
+    "auth.errGender": "اختار النوع.",
+    "auth.errConfirm": "الباسوردين مش متطابقين.",
+    "auth.errTaken": "فيه حساب بنفس الإيميل ده بالفعل.",
+    "ph.age": "مثلاً 21",
+    "profile.age": "السن",
+    "profile.gender": "النوع",
+    "profile.phone": "الموبايل",
+    "profile.none": "مش متحدد"
   }
 };
 

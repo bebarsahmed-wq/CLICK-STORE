@@ -72,22 +72,6 @@ function startCheckout(cart) {
     return isValid;
   }
 
-  // An Egyptian mobile: 010, 011, 012 or 015 and eight more digits,
-  // or the same number with +20 or 0020 in front and no leading zero.
-  function isEgyptianMobile(value) {
-    const clean = value.replace(/[\s-]/g, "");
-
-    if (clean.startsWith("+20")) {
-      return /^1[0125][0-9]{8}$/.test(clean.slice(3));
-    }
-
-    if (clean.startsWith("0020")) {
-      return /^1[0125][0-9]{8}$/.test(clean.slice(4));
-    }
-
-    return /^01[0125][0-9]{8}$/.test(clean);
-  }
-
   function validExpiry(value) {
     const parts = value.split("/");
     if (parts.length !== 2 || parts[0].length !== 2 || parts[1].length !== 2) return false;
