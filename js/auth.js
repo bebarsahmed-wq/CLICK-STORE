@@ -52,11 +52,12 @@ authForm.addEventListener("submit", event => {
   }
 
   showMessage(isSignup ? t("auth.okSignup") : t("auth.okLogin"), "success");
+  showToast(t("toast.login"));
 
   // Go to the shop page.
   setTimeout(() => {
     window.location.href = "store.html";
-  }, 700);
+  }, 1100);
 });
 
 // Typing clears the red mark on a field.

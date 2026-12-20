@@ -75,10 +75,15 @@ cartItemsBox.addEventListener("click", event => {
 
   if (button.dataset.action === "plus") {
     item.quantity += 1;
+    showToast(t("toast.qty"), { name: itemName(item), qty: item.quantity });
   } else if (button.dataset.action === "minus") {
-    if (item.quantity > 1) item.quantity -= 1;
+    if (item.quantity > 1) {
+      item.quantity -= 1;
+      showToast(t("toast.qty"), { name: itemName(item), qty: item.quantity });
+    }
   } else {
     cart.splice(cart.indexOf(item), 1);
+    showToast(t("toast.removed"), { name: itemName(item) });
   }
 
   saveCart(cart);

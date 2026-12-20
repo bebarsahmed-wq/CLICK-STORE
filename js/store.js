@@ -118,6 +118,7 @@ productsBox.addEventListener("click", event => {
   if (addButton) {
     const product = products.find(item => item.id === addButton.dataset.id);
     addToCart(product);
+    showToast(t("toast.added"), { name: productName(product) });
     addButton.textContent = t("product.added");
     setTimeout(() => {
       addButton.textContent = t("product.add");

@@ -1,5 +1,8 @@
 // The profile: a name, an email and a small photo, kept in the browser.
 const PROFILE_KEY = "clickStoreProfile";
+
+// A drawn person, used before there is a name or a photo.
+const PERSON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-7.4 7.5-7.4s7.5 3.3 7.5 7.4"/></svg>';
 const MAX_PHOTO_BYTES = 500 * 1024;
 
 function readProfile() {
@@ -42,7 +45,7 @@ function drawAvatar() {
     image.hidden = true;
     image.removeAttribute("src");
     letter.hidden = false;
-    letter.textContent = profileInitial(profile.name) || "👤";
+    letter.innerHTML = profileInitial(profile.name) || PERSON_ICON;
   }
 }
 
@@ -59,13 +62,16 @@ function drawPanel() {
       <div class="profile-head">
         <div class="avatar avatar-lg">${profile.photo
           ? '<img src="' + profile.photo + '" alt="">'
-          : '<span>' + (profileInitial(profile.name) || "👤") + '</span>'}</div>
+          : '<span>' + (profileInitial(profile.name) || PERSON_ICON) + '</span>'}</div>
         <div>
           <strong>${profile.name || t("profile.guest")}</strong>
           <small>${profile.email || t("profile.noEmail")}</small>
         </div>
       </div>
-      <button type="button" class="btn btn-ghost btn-block" data-action="edit">${t("profile.edit")}</button>`;
+      <div class="profile-actions">
+        <button type="button" class="btn btn-ghost" data-action="edit">${t("profile.edit")}</button>
+        <button type="button" class="btn btn-ghost" data-action="logout">${t("profile.logout")}</button>
+      </div>`;
     return;
   }
 
@@ -83,7 +89,7 @@ function drawPanel() {
       <div class="photo-row">
         <div class="avatar avatar-lg" id="photoPreview">${profile.photo
           ? '<img src="' + profile.photo + '" alt="">'
-          : '<span>' + (profileInitial(profile.name) || "👤") + '</span>'}</div>
+          : '<span>' + (profileInitial(profile.name) || PERSON_ICON) + '</span>'}</div>
         <label class="btn btn-ghost photo-pick">
           ${t("profile.choose")}
           <input type="file" id="photoInput" accept="image/*" hidden>
@@ -126,6 +132,7 @@ function wirePhotoInput() {
       if (preview) preview.innerHTML = '<img src="' + reader.result + '" alt="">';
       preview.dataset.photo = reader.result;
       showProfileMessage(t("profile.ready"));
+      showToast(t("toast.photoAdded"));
     };
     reader.readAsDataURL(file);
   });
@@ -179,6 +186,18 @@ document.addEventListener("click", event => {
     saveProfile(profile);
     drawAvatar();
     drawPanel();
+    showToast(t("toast.photoRemoved"));
+    return;
+  }
+
+  if (action === "logout") {
+    saveProfile({ name: "", email: "", photo: "" });
+    drawAvatar();
+    openPanel(false);
+    showToast(t("toast.logout"));
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 900);
     return;
   }
 
@@ -201,6 +220,7 @@ document.addEventListener("click", event => {
       panel.dataset.mode = "view";
       drawAvatar();
       drawPanel();
+      showToast(t("toast.profileSaved"));
     } else {
       showProfileMessage(t("profile.photoBig"));
     }

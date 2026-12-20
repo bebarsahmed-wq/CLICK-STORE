@@ -177,6 +177,9 @@ function startCheckout(cart) {
     }
 
     saveCart([]);
-    window.location.href = "confirmation.html";
+    showToast(t("toast.orderPlaced"), { number: order.number });
+    setTimeout(() => {
+      window.location.href = "confirmation.html";
+    }, 900);
   });
 }

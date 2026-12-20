@@ -128,7 +128,17 @@ const texts = {
     "profile.ready": "Photo ready. Press Save to keep it.",
     "profile.photoBig": "That photo is too big. Choose one under 500 KB.",
     "profile.badEmail": "Enter a valid email address.",
-    "profile.close": "Close"
+    "profile.close": "Close",
+    "profile.logout": "Log out",
+    "toast.added": "{name} added to cart",
+    "toast.removed": "{name} removed from cart",
+    "toast.qty": "{name}: quantity {qty}",
+    "toast.login": "Logged in. Welcome back!",
+    "toast.logout": "Logged out",
+    "toast.profileSaved": "Profile saved",
+    "toast.photoAdded": "Photo added",
+    "toast.photoRemoved": "Photo removed",
+    "toast.orderPlaced": "Order {number} placed. Thank you!"
   },
 
   ar: {
@@ -258,7 +268,17 @@ const texts = {
     "profile.ready": "الصورة جاهزة. اضغط حفظ عشان تتحفظ.",
     "profile.photoBig": "الصورة كبيرة، اختار صورة أقل من 500 كيلوبايت.",
     "profile.badEmail": "اكتب إيميل صحيح.",
-    "profile.close": "إغلاق"
+    "profile.close": "إغلاق",
+    "profile.logout": "تسجيل الخروج",
+    "toast.added": "تمت إضافة {name} للسلة",
+    "toast.removed": "تم حذف {name} من السلة",
+    "toast.qty": "{name}: الكمية {qty}",
+    "toast.login": "تم تسجيل الدخول. أهلاً بيك!",
+    "toast.logout": "تم تسجيل الخروج",
+    "toast.profileSaved": "تم حفظ البروفايل",
+    "toast.photoAdded": "تمت إضافة الصورة",
+    "toast.photoRemoved": "تم حذف الصورة",
+    "toast.orderPlaced": "تم تسجيل طلبك {number}. شكراً!"
   }
 };
 
