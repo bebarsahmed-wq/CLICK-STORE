@@ -20,8 +20,29 @@ function isEgyptianMobile(value) {
   return /^01[0125][0-9]{8}$/.test(clean);
 }
 
-// A sensible age for a shop account.
-function validAge(value) {
-  const age = Number(value);
-  return Number.isInteger(age) && age >= 13 && age <= 100;
+// The age today, worked out from a birth month and year like 2004-05.
+// Gives -1 when the month is missing or still in the future.
+function ageFromBirth(birthDate) {
+  const parts = (birthDate || "").split("-");
+  if (parts.length < 2) return -1;
+
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  if (!year || month < 1 || month > 12) return -1;
+
+  const today = new Date();
+  const thisYear = today.getFullYear();
+  const thisMonth = today.getMonth() + 1;
+
+  // Not born yet.
+  if (year > thisYear || (year === thisYear && month > thisMonth)) return -1;
+
+  const age = thisYear - year;
+  return month > thisMonth ? age - 1 : age;
+}
+
+// A sensible age for a shop account: 13 to 100.
+function validAgeFromBirth(birthDate) {
+  const age = ageFromBirth(birthDate);
+  return age >= 13 && age <= 100;
 }

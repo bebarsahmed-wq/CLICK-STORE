@@ -46,9 +46,21 @@ function readProfile() {
     email: saved.email || "",
     photo: saved.photo || "",
     age: saved.age || "",
+    birthDate: saved.birthDate || "",
     gender: saved.gender || "",
     phone: saved.phone || ""
   };
+}
+
+// The email to fill in by itself: the one in the profile, or the newest
+// saved account's. Empty when nothing has been saved yet.
+function savedEmail() {
+  const profile = readProfile();
+  if (profile.email) return profile.email;
+
+  const accounts = readAccounts();
+  const newest = accounts[accounts.length - 1];
+  return newest && newest.email ? newest.email : "";
 }
 
 function saveProfile(profile) {

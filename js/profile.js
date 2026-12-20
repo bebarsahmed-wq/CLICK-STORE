@@ -18,6 +18,17 @@ function genderLabel(value) {
   return t("profile.none");
 }
 
+// The age as words: worked out from the saved birth month, or the number
+// saved by an older version of the site.
+function ageText(profile, account) {
+  const birth = (account && account.birthDate) || profile.birthDate || "";
+  const age = ageFromBirth(birth);
+  if (age >= 0) return String(age);
+
+  const saved = account && account.age ? account.age : profile.age;
+  return saved ? String(saved) : t("profile.none");
+}
+
 // Draw the small round picture in the header.
 function drawAvatar() {
   const profile = readProfile();
@@ -43,8 +54,11 @@ function drawPanel() {
   if (!panel) return;
 
   const profile = readProfile();
-  const account = findAccount(profile.email);
+  const email = profile.email || savedEmail();
+  const account = findAccount(email);
   const editing = panel.dataset.mode === "edit";
+  const gender = (account && account.gender) || profile.gender || "";
+  const phone = (account && account.phone) || profile.phone || "";
 
   if (!editing) {
     panel.innerHTML = `
@@ -54,11 +68,11 @@ function drawPanel() {
           : '<span>' + (profileInitial(profile.name) || PERSON_ICON) + '</span>'}</div>
         <div>
           <strong>${profile.name || t("profile.guest")}</strong>
-          <small>${profile.email || t("profile.noEmail")}</small>
+          <small>${email || t("profile.noEmail")}</small>
         </div>
       </div>
       <dl class="profile-details">
-        <div><dt>${t("profile.age")}</dt><dd>${account && account.age ? account.age : t("profile.none")}</dd></div>
+        <div><dt>${t("profile.age")}</dt><dd>${ageText(profile, account)}</dd></div>
         <div><dt>${t("profile.gender")}</dt><dd>${genderLabel(account && account.gender)}</dd></div>
         <div><dt>${t("profile.phone")}</dt><dd>${account && account.phone ? account.phone : t("profile.none")}</dd></div>
       </dl>
@@ -72,30 +86,31 @@ function drawPanel() {
   panel.innerHTML = `
     <div class="field">
       <label for="profileName">${t("profile.name")}</label>
-      <input type="text" id="profileName" value="${profile.name.replace(/"/g, "&quot;")}">
+      <input type="text" id="profileName" value="${(profile.name || (account && account.name) || "").replace(/"/g, "&quot;")}">
     </div>
     <div class="field">
       <label for="profileEmail">${t("profile.email")}</label>
-      <input type="email" id="profileEmail" value="${profile.email.replace(/"/g, "&quot;")}">
+      <input type="email" id="profileEmail" value="${email.replace(/"/g, "&quot;")}">
     </div>
     <div class="two-col">
       <div class="field">
-        <label for="profileAge">${t("profile.age")}</label>
-        <input type="number" id="profileAge" min="13" max="100" value="${profile.age}">
+        <label for="profileBirth">${t("profile.birth")}</label>
+        <input type="month" id="profileBirth" value="${(account && account.birthDate) || profile.birthDate || ""}">
+        <p class="field-hint" id="profileAgeHint"></p>
       </div>
       <div class="field">
         <label for="profileGender">${t("profile.gender")}</label>
         <select id="profileGender">
-          <option value=""${profile.gender === "" ? " selected" : ""}>${t("auth.choose")}</option>
-          <option value="male"${profile.gender === "male" ? " selected" : ""}>${t("auth.male")}</option>
-          <option value="female"${profile.gender === "female" ? " selected" : ""}>${t("auth.female")}</option>
-          <option value="other"${profile.gender === "other" ? " selected" : ""}>${t("auth.other")}</option>
+          <option value=""${gender === "" ? " selected" : ""}>${t("auth.choose")}</option>
+          <option value="male"${gender === "male" ? " selected" : ""}>${t("auth.male")}</option>
+          <option value="female"${gender === "female" ? " selected" : ""}>${t("auth.female")}</option>
+          <option value="other"${gender === "other" ? " selected" : ""}>${t("auth.other")}</option>
         </select>
       </div>
     </div>
     <div class="field">
       <label for="profilePhone">${t("profile.phone")}</label>
-      <input type="tel" id="profilePhone" value="${profile.phone}">
+      <input type="tel" id="profilePhone" value="${phone}">
     </div>
     <div class="field">
       <label>${t("profile.photo")}</label>
@@ -117,6 +132,20 @@ function drawPanel() {
     </div>`;
 
   wirePhotoInput();
+  drawProfileAgeHint();
+}
+
+// The age line under the birth field in the edit form.
+function drawProfileAgeHint() {
+  const input = document.getElementById("profileBirth");
+  const hint = document.getElementById("profileAgeHint");
+  if (!input || !hint) return;
+
+  const age = ageFromBirth(input.value);
+  hint.textContent = input.value === ""
+    ? t("auth.pickBirth")
+    : (age >= 0 ? t("auth.ageIs").replace("{n}", age) : "");
+  input.addEventListener("input", drawProfileAgeHint);
 }
 
 function showProfileMessage(text) {
@@ -224,11 +253,17 @@ document.addEventListener("click", event => {
       return;
     }
 
-    const age = document.getElementById("profileAge").value.trim();
+    const birth = document.getElementById("profileBirth").value;
+    const age = ageFromBirth(birth);
     const gender = document.getElementById("profileGender").value;
     const phone = document.getElementById("profilePhone").value.trim();
 
-    if (age !== "" && !validAge(age)) {
+    if (birth !== "" && age < 0) {
+      showProfileMessage(t("auth.errBirthFuture"));
+      return;
+    }
+
+    if (birth !== "" && (age < 13 || age > 100)) {
       showProfileMessage(t("auth.errAge"));
       return;
     }
@@ -239,20 +274,24 @@ document.addEventListener("click", event => {
     }
 
     const profile = readProfile();
-    const account = findAccount(profile.email);
+    const accounts = readAccounts();
+    const wanted = (profile.email || email).toLowerCase();
+    const account = accounts.find(saved => (saved.email || "").toLowerCase() === wanted);
 
     profile.name = name;
     profile.email = email;
-    profile.age = age === "" ? "" : Number(age);
+    // An empty birth field keeps whatever age was already saved.
+    profile.birthDate = birth;
+    profile.age = birth === "" ? profile.age : age;
     profile.gender = gender;
     profile.phone = phone;
     if (preview.dataset.photo !== undefined) profile.photo = preview.dataset.photo;
 
     // Keep the saved account in step with the profile.
-    const accounts = readAccounts();
     if (account) {
       account.name = name;
       account.email = email;
+      account.birthDate = birth;
       account.age = profile.age;
       account.gender = gender;
       account.phone = phone;
@@ -261,6 +300,7 @@ document.addEventListener("click", event => {
       accounts.push({
         name: name,
         email: email,
+        birthDate: birth,
         age: profile.age,
         gender: gender,
         phone: phone,
