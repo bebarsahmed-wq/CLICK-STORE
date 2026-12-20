@@ -120,6 +120,7 @@ button {
 
 .logo {
   display: flex;
+  direction: ltr;
   align-items: center;
   gap: 10px;
   font-size: 19px;
@@ -602,6 +603,16 @@ button {
   display: block;
 }
 
+.field-hint {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field-hint:empty {
+  display: none;
+}
+
 .two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -825,6 +836,7 @@ button {
 }
 
 .auth-form .logo {
+  align-self: flex-start;
   margin-bottom: 34px;
 }
 
@@ -1253,7 +1265,10 @@ button {
 .profile-panel {
   position: absolute;
   top: calc(100% + 10px);
-  inset-inline-end: 0;
+  /* The panel hangs from the right of the avatar in both directions,
+     so it always opens towards the middle of the screen. */
+  right: 0;
+  left: auto;
   z-index: 30;
   width: 280px;
   padding: 16px;
@@ -1322,6 +1337,30 @@ button {
   font-size: 14px;
 }
 
+/* A phone number or an address keeps its own direction inside Arabic text,
+   so it is never flipped around. */
+.detail-grid dd,
+.profile-details dd {
+  unicode-bidi: plaintext;
+}
+
+/* A phone number always reads left to right. */
+#confirmPhone,
+#profilePhone,
+#phone {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Numbers and emails read left to right, but still line up with the field. */
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[type="month"],
+[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  text-align: right;
+}
+
 /* ===== Profile, right to left ===== */
 [dir="rtl"] .profile-head small,
 [dir="rtl"] .profile-message {
@@ -1332,11 +1371,10 @@ button {
 @media (max-width: 640px) {
   .profile-panel {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    right: auto;
-    inset-inline-end: auto;
-    transform: translate(-50%, -50%);
+    inset-block-start: 50%;
+    inset-inline: 0;
+    margin-inline: auto;
+    transform: translateY(-50%);
     width: min(320px, calc(100vw - 32px));
     z-index: 60;
     animation: none;
