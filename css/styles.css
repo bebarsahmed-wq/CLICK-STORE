@@ -1344,10 +1344,10 @@ button {
   unicode-bidi: plaintext;
 }
 
-/* A phone number always reads left to right. */
-#confirmPhone,
-#profilePhone,
-#phone {
+/* In Arabic a phone number still reads left to right. */
+[dir="rtl"] #confirmPhone,
+[dir="rtl"] #profilePhone,
+[dir="rtl"] #phone {
   direction: ltr;
   text-align: right;
 }
