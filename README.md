@@ -26,8 +26,8 @@ Everything runs from the folder, offline.
 - **Search** filters the products as you type and works together with the category buttons.
 - **Cart** is saved in the browser, so it survives moving between pages.
 - **Checkout** validates the fields, including an Egyptian mobile number check, and accepts cash on delivery or a card.
-- **Sign up** with full name, age, gender, Egyptian mobile number, email and a password typed twice. Every field is checked, the email must not already be used, and the account is saved in the browser.
-- **Profile**: name, email, age, gender, phone and a photo, kept in the browser.
+- **Sign up** with full name, birth month and year (the age is worked out and shown as you pick), gender, Egyptian mobile number, email and a password typed twice. Every field is checked, the email must not already be used, and the account is saved in the browser.
+- **Profile**: name, email, age, gender, phone and a photo, kept in the browser. The email comes back filled in by itself from the saved account.
 - **Animations** in plain CSS: a moving offers bar, sections fading in, cards lifting on hover, a cart badge that pops.
 - **Popout messages** (toasts) for adding to the cart, changing a quantity, removing an item, logging in and out, saving the profile, adding or removing a photo, and placing an order. They stack, dismiss themselves, and follow the chosen language.
 
