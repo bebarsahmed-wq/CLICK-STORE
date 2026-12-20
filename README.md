@@ -33,6 +33,8 @@ Everything runs from the folder, offline.
 
 ```
 index.html  store.html  cart.html  checkout.html  confirmation.html
+README.md         this file
+README.txt        the same instructions as a plain text file inside the folder
 css/styles.css
 js/lang.js         all the words in both languages
 js/cart.js         the shared cart
