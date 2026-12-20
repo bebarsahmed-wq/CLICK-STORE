@@ -95,7 +95,7 @@ function drawPanel() {
     <div class="two-col">
       <div class="field">
         <label for="profileBirth">${t("profile.birth")}</label>
-        <input type="month" id="profileBirth" value="${(account && account.birthDate) || profile.birthDate || ""}">
+        <input type="date" id="profileBirth" value="${(account && account.birthDate) || profile.birthDate || ""}">
         <p class="field-hint" id="profileAgeHint"></p>
       </div>
       <div class="field">
@@ -142,9 +142,13 @@ function drawProfileAgeHint() {
   if (!input || !hint) return;
 
   const age = ageFromBirth(input.value);
-  hint.textContent = input.value === ""
-    ? t("auth.pickBirth")
-    : (age >= 0 ? t("auth.ageIs").replace("{n}", age) : "");
+  if (input.value !== "") {
+    hint.textContent = age >= 0 ? t("auth.ageIs").replace("{n}", age) : "";
+  } else {
+    // An account saved before the full date existed still shows its age.
+    const saved = ageText(readProfile(), findAccount(readProfile().email || savedEmail()));
+    hint.textContent = saved === t("profile.none") ? t("auth.pickBirth") : t("auth.ageIs").replace("{n}", saved);
+  }
   input.addEventListener("input", drawProfileAgeHint);
 }
 

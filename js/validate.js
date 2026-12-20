@@ -20,25 +20,31 @@ function isEgyptianMobile(value) {
   return /^01[0125][0-9]{8}$/.test(clean);
 }
 
-// The age today, worked out from a birth month and year like 2004-05.
-// Gives -1 when the month is missing or still in the future.
+// The age today, worked out from a birth date like 2005-03-16.
+// A month only, like 2005-03, still counts, with the first day of the month.
+// Gives -1 when the date is missing or still in the future.
 function ageFromBirth(birthDate) {
   const parts = (birthDate || "").split("-");
   if (parts.length < 2) return -1;
 
   const year = Number(parts[0]);
   const month = Number(parts[1]);
-  if (!year || month < 1 || month > 12) return -1;
+  const day = parts.length > 2 ? Number(parts[2]) : 1;
+  if (!year || month < 1 || month > 12 || day < 1 || day > 31) return -1;
 
   const today = new Date();
   const thisYear = today.getFullYear();
   const thisMonth = today.getMonth() + 1;
+  const thisDay = today.getDate();
 
   // Not born yet.
-  if (year > thisYear || (year === thisYear && month > thisMonth)) return -1;
+  if (year > thisYear) return -1;
+  if (year === thisYear && (month > thisMonth || (month === thisMonth && day > thisDay))) return -1;
 
-  const age = thisYear - year;
-  return month > thisMonth ? age - 1 : age;
+  // The birthday has not come round yet this year.
+  let age = thisYear - year;
+  if (month > thisMonth || (month === thisMonth && day > thisDay)) age = age - 1;
+  return age;
 }
 
 // A sensible age for a shop account: 13 to 100.

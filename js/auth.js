@@ -210,8 +210,8 @@ document.addEventListener("languagechange", () => {
 // The email comes back by itself from the account saved in this browser.
 if (emailInput.value === "") emailInput.value = savedEmail();
 
-// The picker never offers a month that has not happened yet.
-birthInput.max = new Date().toISOString().slice(0, 7);
+// The picker never offers a day that has not happened yet.
+birthInput.max = new Date().toISOString().slice(0, 10);
 
 drawAuthText();
 drawAgeHint();
