@@ -28,6 +28,7 @@ Everything runs from the folder, offline.
 - **Checkout** validates the fields, including an Egyptian mobile number check, and accepts cash on delivery or a card.
 - **Profile**: name, email and a photo, kept in the browser.
 - **Animations** in plain CSS: a moving offers bar, sections fading in, cards lifting on hover, a cart badge that pops.
+- **Popout messages** (toasts) for adding to the cart, changing a quantity, removing an item, logging in and out, saving the profile, adding or removing a photo, and placing an order. They stack, dismiss themselves, and follow the chosen language.
 
 ## Structure
 
@@ -44,6 +45,7 @@ js/checkout.js     the checkout form and validation
 js/confirmation.js the confirmation page
 js/auth.js         the login page
 js/profile.js      the profile
+js/toast.js        the small popout messages
 images/            product photos and the logo
 ```
 
